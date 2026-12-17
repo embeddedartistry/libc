@@ -4,7 +4,10 @@ project(EmbeddedArtistryLibc
 	DESCRIPTION "A libc implementation for microcontroller-based embedded systems."
 	LANGUAGES C CXX ASM)
 
-set_property(GLOBAL PROPERTY C_STANDARD 11)
+# Match the Meson build (c_std=c11)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
 
 include(cmake/CPM.cmake)
 
